@@ -7,11 +7,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -87,5 +91,21 @@ private fun decode(raw: String): Pair<List<Routine>,List<Completion>> {
  pending?.let { data -> AlertDialog(onDismissRequest={pending=null},title={Text("Replace local history?")},text={Text("Restore ${data.first.size} routines and ${data.second.size} completions. Existing records will be replaced.")},confirmButton={TextButton(onClick={scope.launch{try{dao.restore(data.first,data.second);filter=null;message="Backup restored"}catch(e:Exception){message="Restore failed: ${e.message}"}};pending=null}){Text("Restore")}},dismissButton={TextButton(onClick={pending=null}){Text("Cancel")}}) }
  }
 }
-@Composable private fun RoutineRow(r:Routine,checked:Boolean,enabled:Boolean,onToggle:()->Unit) { Card { Row(Modifier.fillMaxWidth().padding(12.dp),verticalAlignment=Alignment.CenterVertically){Text(r.name,Modifier.weight(1f));Switch(checked=checked,onCheckedChange={onToggle()},enabled=enabled)} } }
+@Composable private fun RoutineRow(r:Routine,checked:Boolean,enabled:Boolean,onToggle:()->Unit) {
+ val dark = MaterialTheme.colorScheme.surface.red < 0.5f
+ val accent = if (dark) Color(0xFF34D399) else Color(0xFF087F5B)
+ val background by animateColorAsState(if (checked) accent.copy(alpha=0.16f) else MaterialTheme.colorScheme.surfaceVariant, label="routineBackground")
+ val outline by animateColorAsState(if (checked) accent else MaterialTheme.colorScheme.outlineVariant, label="routineOutline")
+ val shape = MaterialTheme.shapes.large
+ Surface(color=background, shape=shape, border=BorderStroke(if(checked) 2.dp else 1.dp,outline), modifier=Modifier.fillMaxWidth().toggleableRoutine(checked,enabled,onToggle)) {
+  Row(Modifier.padding(horizontal=18.dp,vertical=20.dp),verticalAlignment=Alignment.CenterVertically) {
+   Column(Modifier.weight(1f)) {
+    Text(r.name,style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onSurface)
+    Text(if(checked) "Completed" else if(enabled) "Tap to complete" else "Upcoming routine",style=MaterialTheme.typography.bodySmall,color=if(checked) accent else MaterialTheme.colorScheme.onSurfaceVariant)
+   }
+   Text(if(checked) "✓" else "○",color=if(checked) accent else MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.headlineSmall)
+  }
+ }
+}
+private fun Modifier.toggleableRoutine(checked:Boolean,enabled:Boolean,onToggle:()->Unit):Modifier = this.then(Modifier.toggleable(value=checked,enabled=enabled,role=Role.Checkbox,onValueChange={onToggle()}))
 @Composable private fun Filter(rs:List<Routine>,selected:String?,change:(String?)->Unit) { var open by remember{mutableStateOf(false)}; Box { OutlinedButton(onClick={open=true}){Text(rs.find{it.id==selected}?.name ?: "All routines")};DropdownMenu(expanded=open,onDismissRequest={open=false}){DropdownMenuItem(text={Text("All routines")},onClick={change(null);open=false});rs.forEach{r->DropdownMenuItem(text={Text(r.name)},onClick={change(r.id);open=false})}} } }
