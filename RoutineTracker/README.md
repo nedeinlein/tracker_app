@@ -18,3 +18,9 @@ This source was not compiled in its creation environment. Run CI or local build 
 
 ## Version 1.1: weekday schedules
 Choose one or more weekdays when adding or editing a routine. Existing routines default to every day. New routines start today; edits to schedules take effect tomorrow, preserving historical denominators. Unscheduled days are neutral and do not increase or break streaks; streaks count successful scheduled days. A pending incomplete current day does not break a streak until tomorrow. Room migration 1 to 2 preserves existing data. JSON backups version 1 and 2 can be restored; new exports use version 2. Install with `adb install -r` using the original signing key. Back up first.
+
+## Version 1.2
+Full-width animated green completion buttons replace routine switches on Today and Calendar. No database changes. Reminder switch remains unchanged.
+
+## Version 1.3
+Choose a routine icon in Add/Edit Routine and an accent in Settings. Room migration 2 to 3 adds an icon with a default checkmark; migration 1 to 2 remains available. JSON backups v1 through v3 are accepted; v3 includes routine icons. Accent preference is stored on the device separately from routine backups. Keep your existing signing key and application ID. Build and test before installing; no APK is supplied.
