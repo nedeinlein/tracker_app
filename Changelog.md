@@ -1,3 +1,7 @@
+### Release 1.6
+- completely overhauled stats tab
+- connectivity with samsung health share for step counts
+
 ### Release 1.5
 
 ## Features
