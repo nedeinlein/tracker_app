@@ -1,4 +1,13 @@
+### Release 1.5
+
+## Features
+- Streak tracking now independent on the individual routine items
+- Routines can now be set for specific dates or set up for instances per week or month
+- update to ui navigation to have icons instead of letters for different tabs.
+
 ### Release 1.4
+
+## Features
 - Icon and App name change
 
 ### Release 1.3
