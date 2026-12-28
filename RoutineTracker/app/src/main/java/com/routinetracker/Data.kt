@@ -15,5 +15,5 @@ import kotlinx.coroutines.flow.Flow
  @Query("DELETE FROM Completion") suspend fun clearCompletions()
  @Transaction suspend fun restore(routines: List<Routine>, completions: List<Completion>) { clearCompletions(); clearRoutines(); routines.forEach { put(it) }; completions.forEach { mark(it) } }
 }
-@Database(entities = [Routine::class, Completion::class], version = 3, exportSchema = false)
-abstract class RoutineDatabase : RoomDatabase() { abstract fun dao(): RoutineDao }
+@Database(entities = [Routine::class, Completion::class, BodyMeasurement::class], version = 4, exportSchema = false)
+abstract class RoutineDatabase : RoomDatabase() { abstract fun dao(): RoutineDao; abstract fun bodyDao(): BodyDao }
