@@ -12,6 +12,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.*
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.ui.graphics.Color
@@ -66,7 +71,7 @@ private fun decode(raw: String): Pair<List<Routine>,List<Completion>> {
  fun toggle(r:Routine,d:LocalDate) { if(d>today || !r.scheduled(d))return; scope.launch { val c=Completion(r.id,d.toString()); if(c in completed) dao.unmark(c) else dao.mark(c) } }
  val dark=theme=="Dark" || (theme=="System" && isSystemInDarkTheme())
  MaterialTheme(colorScheme=trackerColors(accentName,dark)) {
- Scaffold(contentWindowInsets=WindowInsets.safeDrawing, bottomBar={ NavigationBar { listOf("Today","Calendar","Stats","Settings").forEach { t -> NavigationBarItem(selected=tab==t,onClick={tab=t},icon={Text(t.take(1))},label={Text(t)}) } } }) { padding ->
+ Scaffold(contentWindowInsets=WindowInsets.safeDrawing, bottomBar={ NavigationBar { listOf("Today","Calendar","Stats","Settings").forEach { t -> NavigationBarItem(selected=tab==t,onClick={tab=t},icon={Icon(imageVector=when(t) { "Today" -> Icons.Filled.Checklist; "Calendar" -> Icons.Filled.CalendarMonth; "Stats" -> Icons.Filled.BarChart; else -> Icons.Filled.Settings },contentDescription=null)},label={Text(t)}) } } }) { padding ->
  LazyColumn(Modifier.fillMaxSize().padding(padding).padding(horizontal=16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
  item { Spacer(Modifier.height(8.dp)); Text("Routine Tracker",style=MaterialTheme.typography.headlineMedium) }
  if(message.isNotEmpty()) item { Text(message); TextButton(onClick={message=""}) { Text("Dismiss") } }
