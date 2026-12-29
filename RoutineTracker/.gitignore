@@ -1,0 +1,14 @@
+# Gradle and Kotlin build/cache output
+.gradle/
+.kotlin/
+**/build/
+
+# Local Android SDK configuration
+local.properties
+
+# Generated release artifacts
+/app/release/
+
+# Android Studio user/device state
+.idea/
+/.idea/
