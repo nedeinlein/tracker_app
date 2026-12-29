@@ -10,8 +10,4 @@ local.properties
 /app/release/
 
 # Android Studio user/device state
-.idea/caches/
-.idea/workspace.xml
-.idea/deviceManager.xml
-.idea/deploymentTargetSelector.xml
-.idea/deviceStreaming.xml
+.idea/
