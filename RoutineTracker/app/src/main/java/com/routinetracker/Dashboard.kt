@@ -26,7 +26,7 @@ import kotlin.math.roundToInt
  }
  Text("Range: %.1f - %.1f".format(valid.minOrNull(),valid.maxOrNull()),style=MaterialTheme.typography.labelSmall)
 }
-@Composable fun Dashboard(rs:List<Routine>,logs:Set<Completion>,today:LocalDate,bodyDao:BodyDao){
+@Composable fun Dashboard(rs:List<Routine>,logs:Set<Completion>,today:LocalDate,bodyDao:BodyDao,activityDao:ActivityDao){
  val prefs=LocalContext.current.getSharedPreferences("dashboard",0)
  var tab by remember{mutableStateOf("Routines")};var period by remember{mutableStateOf("Month")};var offset by remember{mutableIntStateOf(0)}
  var customize by remember{mutableStateOf(false)};val names=listOf("Overview","Trend","Individual routines","Heatmap","Activity","Body")
@@ -45,7 +45,7 @@ import kotlin.math.roundToInt
  Row(verticalAlignment=Alignment.CenterVertically){TextButton(onClick={offset++}){Text("Previous")};Text("$from\n$through",Modifier.weight(1f));TextButton(enabled=offset>0,onClick={offset--}){Text("Next")}}
  when(tab){
  "Body"->if(visible[5])BodyPanel(bodyDao,from,through,today)
- "Activity"->if(visible[4])ActivityPanel(from,through,today)
+ "Activity"->if(visible[4])ActivityPanel(from,through,today,activityDao)
  else->{
  if(visible[0])Panel("Overall completion"){
  Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)){Box(Modifier.size(100.dp),contentAlignment=Alignment.Center){CircularProgressIndicator(progress={rate},modifier=Modifier.fillMaxSize(),strokeWidth=9.dp);Text(if(target==0)"--" else "${(rate*100).roundToInt()}%")};Column{Text("$done / $target targets");Text("${target-done} remaining");Text("${rs.count{it.streak(through,logs).first>0}} active streaks")}}

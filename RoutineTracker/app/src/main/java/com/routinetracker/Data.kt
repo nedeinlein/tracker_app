@@ -15,5 +15,14 @@ import kotlinx.coroutines.flow.Flow
  @Query("DELETE FROM Completion") suspend fun clearCompletions()
  @Transaction suspend fun restore(routines: List<Routine>, completions: List<Completion>) { clearCompletions(); clearRoutines(); routines.forEach { put(it) }; completions.forEach { mark(it) } }
 }
-@Database(entities = [Routine::class, Completion::class, BodyMeasurement::class], version = 4, exportSchema = false)
-abstract class RoutineDatabase : RoomDatabase() { abstract fun dao(): RoutineDao; abstract fun bodyDao(): BodyDao }
+@Entity(tableName = "manual_steps")
+data class ManualStepLog(@PrimaryKey val day: String, val steps: Long)
+@Dao interface ActivityDao {
+ @Query("SELECT * FROM manual_steps ORDER BY day") fun entries(): Flow<List<ManualStepLog>>
+ @Upsert suspend fun save(entry: ManualStepLog)
+ @Delete suspend fun delete(entry: ManualStepLog)
+ @Query("DELETE FROM manual_steps") suspend fun clear()
+ @Transaction suspend fun replace(entries: List<ManualStepLog>) { clear(); entries.forEach { save(it) } }
+}
+@Database(entities = [Routine::class, Completion::class, BodyMeasurement::class, ManualStepLog::class], version = 5, exportSchema = false)
+abstract class RoutineDatabase : RoomDatabase() { abstract fun dao(): RoutineDao; abstract fun bodyDao(): BodyDao; abstract fun activityDao(): ActivityDao }

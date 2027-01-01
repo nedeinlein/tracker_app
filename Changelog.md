@@ -1,6 +1,6 @@
 ### Release 1.6
 - completely overhauled stats tab
-- connectivity with samsung health share for step counts
+- connectivity with health connect share for step counts, weight, and body fat metrics.
 
 ### Release 1.5
 
